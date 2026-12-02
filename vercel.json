@@ -1,3 +1,7 @@
 {
-  "version": 2
+  "version": 2,
+  "redirects": [
+    { "source": "/spiral-lab", "destination": "/spiral-lab/", "permanent": true },
+    { "source": "/spiral-lab-shader", "destination": "/spiral-lab-shader/", "permanent": true }
+  ]
 }

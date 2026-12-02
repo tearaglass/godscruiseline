@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spiral Lab</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="instrument.css" />
+  </head>
+  <body>
+    <main class="lab">
+      <header class="topbar">
+        <div class="wordmark">SPIRAL LAB <span id="seedReadout"></span></div>
+        <div class="top-actions">
+          <button id="randomize" title="Randomize" aria-label="Randomize">✦</button>
+          <button id="deepOrbit" title="Deep orbit" aria-label="Deep orbit">◉</button>
+          <button id="autoMorph" title="Auto morph · M" aria-label="Auto morph" aria-pressed="false">∞</button>
+          <button id="pause" title="Pause animation">Ⅱ</button>
+          <button id="undo" title="Undo" aria-label="Undo">↶</button>
+          <button id="redo" title="Redo" aria-label="Redo">↷</button>
+          <button id="fit" title="Recenter and fit" aria-label="Recenter and fit">⊙</button>
+          <button id="immerse" title="Hide interface · F" aria-label="Hide interface">◇</button>
+          <button id="exportPng" title="Save PNG" aria-label="Save PNG">↓</button>
+          <button id="fullscreen" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+        </div>
+      </header>
+
+      <section class="stage-wrap">
+        <canvas id="stage"></canvas>
+        <div class="stage-note">DRAG TO DISPLACE · WHEEL TO ZOOM · SPACE TO PAUSE</div>
+      </section>
+
+      <aside class="controls" id="controls">
+        <section class="control-group">
+          <h2>FORM</h2>
+          <label>Family <select id="family"><option value="archimedean">Archimedean</option><option value="logarithmic">Logarithmic</option><option value="fermat">Fermat</option><option value="lissajous">Lissajous</option><option value="helix">Helix</option></select></label>
+          <label>Turns <input id="turns" type="range" min="0.25" max="30" step="0.05" value="7.5"><output></output></label>
+          <label>Growth <input id="growth" type="range" min="0.2" max="7" step="0.02" value="1.4"><output></output></label>
+          <label>Aspect <input id="aspect" type="range" min="0.1" max="3" step="0.01" value="1"><output></output></label>
+          <label>Rotation <input id="rotation" type="range" min="-180" max="180" step="1" value="0"><output></output></label>
+          <label>Symmetry <input id="symmetry" type="range" min="1" max="12" step="1" value="1"><output></output></label>
+          <label>Mirror <input id="mirror" type="checkbox"><output></output></label>
+        </section>
+        <section class="control-group">
+          <h2>MATTER</h2>
+          <label>Mode <select id="mode"><option value="line">Thread</option><option value="ribbon">Ribbon</option><option value="dots">Seeds</option><option value="rings">Halos</option><option value="filament">Filaments</option><option value="beads">Beads</option><option value="hatch">Crosshatch</option><option value="dust">Dust</option></select></label>
+          <label>Weight <input id="weight" type="range" min="0.25" max="18" step="0.25" value="2"><output></output></label>
+          <label>Density <input id="density" type="range" min="100" max="8000" step="10" value="1900"><output></output></label>
+          <label>Echoes <input id="echoes" type="range" min="1" max="20" step="1" value="4"><output></output></label>
+          <label>Echo spread <input id="spread" type="range" min="0" max="1.2" step="0.01" value="0.18"><output></output></label>
+          <label>Fade <input id="fade" type="range" min="0" max="1" step="0.01" value="0.35"><output></output></label>
+          <label>Fragments <input id="fragment" type="range" min="0" max="1" step="0.01" value="0"><output></output></label>
+        </section>
+        <section class="control-group">
+          <h2>WEATHER</h2>
+          <label>Wobble <input id="wobble" type="range" min="0" max="2.5" step="0.01" value="0"><output></output></label>
+          <label>Wobble teeth <input id="teeth" type="range" min="1" max="31" step="1" value="5"><output></output></label>
+          <label>Noise <input id="noise" type="range" min="0" max="2" step="0.01" value="0"><output></output></label>
+          <label>Drift <input id="drift" type="range" min="0" max="2" step="0.01" value="0.18"><output></output></label>
+          <label>Pulse <input id="pulse" type="range" min="0" max="2" step="0.01" value="0"><output></output></label>
+          <label>Tempo <input id="tempo" type="range" min="0" max="3" step="0.01" value="1"><output></output></label>
+          <label>Gravity <input id="gravity" type="range" min="0" max="2" step="0.01" value="0"><output></output></label>
+        </section>
+        <section class="control-group colour-group">
+          <h2>LIGHT</h2>
+          <label>Ink <input id="ink" type="color" value="#f2e8c9"></label>
+          <label>Field <input id="field" type="color" value="#161711"></label>
+          <label>Shift <input id="hue" type="range" min="0" max="360" step="1" value="38"><output></output></label>
+          <label>Prism <input id="prism" type="range" min="0" max="1" step="0.01" value="0.15"><output></output></label>
+          <label>Trail <input id="trail" type="range" min="0" max="1" step="0.01" value="0.08"><output></output></label>
+          <label>Glow <input id="glow" type="range" min="0" max="1" step="0.01" value="0.1"><output></output></label>
+        </section>
+      </aside>
+      <nav id="sceneRail" aria-label="Starting scenes"></nav>
+      <section class="scene-tools" aria-label="Save and export">
+        <div class="save-row"><select id="savedScenes" aria-label="Saved scenes"></select><button id="saveScene">Save</button></div>
+        <div class="export-row"><button id="exportScene">Export scene</button><button id="exportShader">Export shader</button><button id="importScene">Import scene</button><button id="record" aria-pressed="false">Record video</button><button id="export6">Export 6s</button></div>
+        <input id="sceneFile" type="file" accept="application/json,.json" hidden>
+        <a id="lastDownload" hidden></a>
+        <div class="key-guide">F · immerse &nbsp; M · morph &nbsp; S · save <span id="performance"></span></div>
+      </section>
+      <div id="notice" role="status" aria-live="polite"></div>
+      <button id="exitImmersion" title="Show interface · Esc" aria-label="Show interface">◇</button>
+      <button class="drawer-toggle" id="drawerToggle" aria-label="Toggle controls">☷</button>
+    </main>
+    <script type="module" src="shader-instrument.js"></script>
+  </body>
+</html>
